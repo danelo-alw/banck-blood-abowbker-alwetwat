@@ -1,0 +1,67 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body
+{
+    background-image: url(tp227-facebookeventcover-03.png);
+    background-size: 100%;
+    background-attachment: fixed;
+}
+.head_list ul {
+      margin-left: 1350px;
+    overflow: hidden;
+    padding: 0;
+}
+
+.head_list li {
+   
+    list-style-type: none;
+    float: left;
+    margin: 20px;
+    border: 0px solid;
+    border-radius: 10px;
+    background-color: rgb(255, 29, 29);
+    padding: 10px;
+    display: block;
+    transition: all 0.3s ease; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.head_list li a {
+    
+    color: rgba(255, 248, 240, 0.752);
+    text-decoration: none;
+    display: block; 
+}
+.head_list li:hover 
+{
+    background-color: white;   
+}
+
+
+.head_list li:hover a
+ {
+    color: black;
+}
+.form_emp
+{
+    margin-left: 400px;
+    margin-right: 400px;
+    background-color: rgba(255, 251, 240, 0.693);
+    border: 0px solid;
+    border-radius: 10px;
+     transition: all 0.5s ease;
+}
+.form_emp input
+{
+    
+    margin-left: 20px;
+    margin-right: 20px;
+    border: 1px solid black;
+    border-radius: 20px;
+    padding-top: 2.5px;
+    padding-bottom: 2.5px;
+}
+ 

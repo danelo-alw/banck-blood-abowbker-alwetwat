@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+    <link rel="stylesheet" href="needy.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة طلب الدم - المحتاج</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary: #d32f2f;       
+            --primary-light: #ffebee;
+            --dark: #2c3e50;
+            --success: #2e7d32;
+            --warning: #f57f17;
+            --white: #ffffff;
+            --urgent: #b71c1c;        
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+        }
+
+      
+        #login {
+            background-color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .head_list ul {
+            list-style: none;
+            padding: 20px;
+        }
+        .head_list a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: bold;
+        }
+
+        .form_emp {
+            background: white;
+            padding: 20px;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .form_emp input {
+            width: 100%;
+            max-width: 670px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: block;
+            margin-left: auto; 
+            margin-right: auto;
+        }
+
+        .form_emp label {
+            display: block;
+            text-align: right;
+            margin-right: 15px; 
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+       
+        #recipient_home {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* نموذج الطلب */
+        .request-form h3 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group select, .form-group input {
+            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { background-color: var(--urgent); }
+
+       
+        .status-tracker {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .step { text-align: center; opacity: 0.5; font-size: 0.9em; }
+        .step.active { opacity: 1; color: var(--success); font-weight: bold; transform: scale(1.1); }
+        .step-icon { display: block; font-size: 24px; margin-bottom: 5px; }
+
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: right; border-bottom: 1px solid #eee; }
+        th { color: #555; font-size: 0.9em; }
+        
+        .badge { padding: 4px 8px; border-radius: 12px; font-size: 0.8em; }
+        .badge-pending { background: #fff3e0; color: #e65100; }
+        .badge-approved { background: #e8f5e9; color: #2e7d32; }
+        .badge-urgent { background: #ffebee; color: #c62828; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <div id="login">
+        <div class="head_list" style="width: 100%;">
+            <ul>
+                <li><a href="index.html">الرجوع للخلف</a></li>
+            </ul>
+        </div>
+
+        <div class="form_emp">
+            <h1 style="color: rgb(253, 204, 139); text-align: center; margin-bottom: 40px;">طلب دم (دخول المستفيد)</h1>
+            
+            <form id="loginForm">
+                <label for="user_name">اسم المستفيد / الجهة الطالبة</label>
+                <input type="text" id="user_name" placeholder="الاسم الثلاثي">
+                
+                <label for="email">البريد الالكتروني</label>
+                <input type="email" id="email" placeholder="email@example.com">
+                
+                <label for="pass">الرمز السري</label>
+                <input type="password" id="pass" placeholder="********">
+                
+                <button type="button" onclick="loginAndShowRequest()"
+                    style="display: block; margin: 30px auto; background-color: rgb(136, 255, 150); padding: 12px 50px; font-size: 20px; border: none; border-radius: 10px; cursor: pointer; color: #006400; font-weight: bold;">
+                    دخول للنظام
+                </button>  
+            </form>
+        </div>
+    </div>
+
+    <div id="recipient_home" style="display: none;">
+        
+        <header>
+            <h1>🚑 بوابة طلب الدم</h1>
+            <p id="welcome_msg">مرحباً بك</p>
+        </header>
+
+        <div class="dashboard-grid">
+            
+            <div class="card request-form">
+                <h3>تقديم طلب جديد</h3>
+                <form id="bloodRequestForm">
+                    <div class="form-group">
+                        <label>اسم المستشفى / المركز الطبي:</label>
+                        <input type="text" id="hospitalName" required placeholder="مثال: مستشفى مصراتة المركزي">
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px;">
+                        <div class="form-group" style="flex:1">
+                            <label>الفصيلة المطلوبة:</label>
+                            <select id="bloodType">
+                                <option value="A+">A+</option><option value="A-">A-</option>
+                                <option value="B+">B+</option><option value="B-">B-</option>
+                                <option value="O+">O+</option><option value="O-">O-</option>
+                                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex:1">
+                            <label>عدد الأكياس:</label>
+                            <input type="number" id="qty" value="1" min="1" max="5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>درجة الحالة:</label>
+                        <select id="urgency">
+                            <option value="عادية">عادية (خلال 24 ساعة)</option>
+                            <option value="طارئة" style="color:red; font-weight:bold;">🚨 طارئة جداً (فوري)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">إرسال الطلب للمصرف</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>حالة آخر طلب</h3>
+                <div class="status-tracker">
+                    <div class="step active">
+                        <span class="step-icon">📩</span>
+                        تم الإرسال
+                    </div>
+                    <div class="step" id="step-process">
+                        <span class="step-icon">👨‍⚕️</span>
+                        قيد المراجعة
+                    </div>
+                    <div class="step" id="step-ready">
+                        <span class="step-icon">✅</span>
+                        جاهز للاستلام
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 10px; color: #666; font-size: 0.9em;">
+                    رقم الطلب: #<span id="lastOrderId">---</span>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>سجل طلباتي السابق</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>الفصيلة</th>
+                            <th>المستشفى</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable">
+                        </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+       
+        function loginAndShowRequest() {
+            var nameInput = document.getElementById('user_name').value;
+            
+            if(nameInput.trim() === "") {
+                alert("الرجاء إدخال اسم المستفيد");
+                return;
+            }
+
+            
+            document.getElementById('login').style.display = 'none';
+            document.getElementById('recipient_home').style.display = 'block';
+            
+           
+            document.getElementById('welcome_msg').innerText = "أهلاً بك: " + nameInput;
+
+            
+            loadFakeData();
+        }
+
+       
+        document.getElementById('bloodRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+         
+            let hospital = document.getElementById('hospitalName').value;
+            let type = document.getElementById('bloodType').value;
+            let qty = document.getElementById('qty').value;
+            let urgency = document.getElementById('urgency').value;
+
+          
+            alert(`تم إرسال طلبك بنجاح!\nالمستشفى: ${hospital}\nالفصيلة: ${type} (عدد ${qty})`);
+
+            addToHistory(new Date().toLocaleDateString('ar-LY'), type, hospital, 'قيد الانتظار', urgency);
+            
+     
+            document.getElementById('lastOrderId').innerText = Math.floor(Math.random() * 9000) + 1000;
+            
+        
+            this.reset();
+        });
+
+  
+        
+        function addToHistory(date, type, hospital, status, urgency) {
+            const table = document.getElementById('historyTable');
+            const row = document.createElement('tr');
+            
+          
+            let badgeClass = status === 'تم الاستلام' ? 'badge-approved' : 'badge-pending';
+            if(urgency === 'طارئة') badgeClass += ' badge-urgent'; 
+
+            row.innerHTML = `
+                <td>${date}</td>
+                <td style="font-weight:bold; direction:ltr;">${type}</td>
+                <td>${hospital}</td>
+                <td><span class="badge ${badgeClass}">${status}</span></td>
+            `;
+            
+          
+            table.prepend(row);
+        }
+
+        function loadFakeData() {
+    
+            addToHistory('2025/12/20', 'O+', 'مستشفى الحكمة', 'تم الاستلام', 'عادية');
+            addToHistory('2025/11/05', 'A-', 'مستشفى مصراتة', 'تم الاستلام', 'طارئة');
+        }
+
+    </script>
+</body>
+</html>
+</body>
+</html>

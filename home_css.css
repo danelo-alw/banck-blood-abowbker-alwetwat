@@ -1,0 +1,64 @@
+
+body
+{
+    background-image: url(backgraund.png);
+    background-size: cover;
+    background-size: 90%;
+    background-position: top;
+}
+
+.head_list ul {
+    overflow: hidden;
+    padding: 0;
+}
+
+.head_list li {
+    list-style-type: none;
+    float: left;
+    margin: 20px;
+    border: 0px solid;
+    border-radius: 10px;
+    background-color: rgb(255, 29, 29);
+    padding: 10px;
+    display: block;
+    transition: all 0.3s ease; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.head_list li a {
+    color: aliceblue;
+    text-decoration: none;
+    display: block; 
+}
+
+
+
+
+.head_list li:hover 
+{
+    background-color: white;   
+}
+
+
+.head_list li:hover a
+ {
+    color: black;
+}
+.head_title
+{
+    
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    padding-top: 20px;
+    padding-left: 670px;
+    color:  rgb(255, 29, 29);
+}
+.text_p 
+{
+    color:  rgb(255, 29, 29);
+    font-size: 40px;
+    padding-top: 0px;
+    padding-left: 280px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: bold;
+}
+

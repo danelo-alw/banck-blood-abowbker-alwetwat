@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول ومصرف الدم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="donor.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary: #c62828;
+            --primary-light: #ffcdd2;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --white: #ffffff;
+        }
+
+        #emp_home {
+            font-family: 'Tajawal', sans-serif;
+           
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .donor-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        header h1 { color: var(--primary); margin: 0; }
+        header p { color: #7f8c8d; font-size: 1.1em; font-weight: bold; }
+
+        .status-card, .action-card, .history-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .status-card {
+            text-align: center;
+            border-top: 5px solid var(--primary);
+        }
+
+        .eligible { border-color: var(--success); }
+        .eligible .status-text { color: var(--success); font-weight: bold; }
+        .not-eligible { border-color: var(--warning); }
+        .not-eligible .status-text { color: var(--warning); font-weight: bold; }
+
+        .status-icon { font-size: 40px; display: block; margin-bottom: 10px; }
+
+      
+        .donor-container select, .donor-container input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background: #fafafa;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .book-btn:hover { background-color: #b71c1c; }
+        .book-btn:disabled { background-color: #ccc; cursor: not-allowed; }
+
+        /* القوائم */
+        .history-list { list-style: none; padding: 0; }
+        .history-item {
+            display: flex; justify-content: space-between; align-items: center;
+            border-right: 4px solid var(--primary);
+        }
+        .badge {
+            background: var(--primary-light); color: var(--primary);
+            padding: 5px 10px; border-radius: 20px; font-size: 0.8em; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login" style="display: contents;">
+        <div class="head_list">
+            <ul>
+                <li><a href="index.html">الرجوع للخلف</a> </li>
+            </ul>
+        </div>
+
+        <div class="form_emp">
+            <form>
+                <h1 style="color: rgb(253, 204, 139); text-align: center;padding-top: 40px; padding-bottom: 60px;">تسجيل دخول متبرع</h1>
+
+                <label for="user_name" style="margin-right: 300px; font-family: system-ui;">اسم المستخدم</label>
+                <br><br>
+                <input type="text" id="user_name" style="width: 670px; margin: 0 auto; display: block;">
+                <br><br>
+                
+                <label for="email" style="margin-right: 300px; font-family: system-ui;"> البريد الالكتروني</label>
+                <br><br>
+                <input type="email" placeholder="   email@type" style="width: 670px; margin: 0 auto; display: block;">
+                <br><br>
+                
+                <label for="pass" style="margin-right: 310px; font-family: system-ui;"> الرمز السري</label>
+                <br><br>
+                <input type="password" placeholder="   password" style="width: 670px; margin: 0 auto; display: block;">
+                <br><br>
+                
+                <button type="button" onclick="loginAndShowProfile()"
+                    style="margin-right: 310px; display: block; margin: 0 auto; background-color: rgb(136, 255, 150); padding: 10px 40px; font-size: 20px; border: 0px solid; border-radius: 10px; margin-bottom: 20px; cursor: pointer;">
+                    تسجيل
+                </button>  
+            </form>
+        </div>
+    </div>
+
+    <div id="emp_home" style="display: none;">
+        <div class="donor-container">
+            <header>
+                <h1>👤 ملف المتبرع</h1>
+                <p id="welcome_msg">مرحباً بك...</p>
+            </header>
+        
+            <div id="statusCard" class="status-card not-eligible">
+                <span id="statusIcon" class="status-icon">⏳</span>
+                <h2>حالتك الآن</h2>
+                <p id="statusText" class="status-text">جاري التحقق...</p>
+                <p id="statusDesc" style="font-size: 0.9em; color: #666;"></p>
+            </div>
+        
+            <div class="action-card">
+                <h3>📅 حجز موعد تبرع جديد</h3>
+                <form id="bookingForm">
+                    <label>مركز التبرع المفضل:</label>
+                    <select id="centerSelect">
+                        <option>المستشفى المركزي</option>
+                        <option>بنك الدم الفرعي - الشمال</option>
+                        <option>حملة التبرع المتنقلة</option>
+                    </select>
+        
+                    <label>تاريخ الموعد:</label>
+                    <input type="date" id="dateInput" required>
+        
+                    <button type="submit" id="bookBtn" class="book-btn">تأكيد الحجز</button>
+                </form>
+            </div>
+        
+            <div class="history-section">
+                <h3>🩸 سجل تبرعاتي</h3>
+                <ul class="history-list" id="historyList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      
+        
+        function loginAndShowProfile() {
+           
+            var nameInput = document.getElementById('user_name').value;
+            
+         
+            if(nameInput.trim() === "") {
+                alert("الرجاء كتابة اسم المستخدم");
+                return;
+            }
+
+    
+            document.getElementById('login').style.display = 'none';
+            document.getElementById('emp_home').style.display = 'block';
+        
+            document.getElementById('welcome_msg').innerText = "مرحباً بك، " + nameInput;
+            
+            
+            initDonorPage();
+        }
+
+
+        let lastDonationDate = new Date('2025-10-01'); 
+        const donationHistory = [
+            { date: '2025-10-01', location: 'المستشفى المركزي', status: 'تم بنجاح' },
+            { date: '2025-06-15', location: 'حملة الجامعة', status: 'تم بنجاح' }
+        ];
+
+        function initDonorPage() {
+            document.getElementById('dateInput').valueAsDate = new Date();
+            checkEligibility();
+            renderHistory();
+        }
+
+        function checkEligibility() {
+            const today = new Date();
+            const diffTime = Math.abs(today - lastDonationDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+            const requiredDays = 56; 
+
+            const statusCard = document.getElementById('statusCard');
+            const statusText = document.getElementById('statusText');
+            const statusDesc = document.getElementById('statusDesc');
+            const statusIcon = document.getElementById('statusIcon');
+            const bookBtn = document.getElementById('bookBtn');
+
+            if (diffDays >= requiredDays) {
+                statusCard.className = 'status-card eligible';
+                statusText.innerText = '✅ مؤهل للتبرع الآن';
+                statusDesc.innerText = 'شكراً لمبادرتك! يمكنك حجز موعدك الآن.';
+                statusIcon.innerText = '❤️';
+                bookBtn.disabled = false;
+                bookBtn.innerText = 'تأكيد الحجز';
+            } else {
+                const daysLeft = requiredDays - diffDays;
+                statusCard.className = 'status-card not-eligible';
+                statusText.innerText = '⏳ فترة راحة';
+                statusDesc.innerText = `يجب الانتظار ${daysLeft} يوم لتتمكن من التبرع مرة أخرى.`;
+                statusIcon.innerText = '✋';
+                bookBtn.disabled = true;
+                bookBtn.innerText = 'غير متاح حالياً';
+            }
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            list.innerHTML = ''; 
+            
+            donationHistory.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'history-item';
+                li.innerHTML = `
+                    <div>
+                        <div style="font-weight:bold;">${item.date}</div>
+                        <div style="font-size:0.9em; color:#777;">${item.location}</div>
+                    </div>
+                    <span class="badge">${item.status}</span>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const loc = document.getElementById('centerSelect').value;
+            const date = document.getElementById('dateInput').value;
+
+            if(!date) return;
+
+            alert(`تم حجز موعدك بنجاح في ${loc} بتاريخ ${date}`);
+            
+            donationHistory.unshift({ date: date, location: loc, status: 'موعد قادم' });
+            renderHistory();
+        });
+
+    </script>
+</body>
+</html>
